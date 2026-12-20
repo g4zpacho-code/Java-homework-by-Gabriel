@@ -1,0 +1,420 @@
+public class ArrayUtil
+{
+    /**
+     * Prints all positive elements of an integer array.
+     *
+     * @param n the input array
+     */
+    
+    public static void printPositive(int[] n)
+    {
+        for (int i = 0; i < n.length; i++)
+        {
+            if (n[i] > 0)
+            {
+                System.out.println(n[i]);
+            }
+        }
+    }
+
+    /**
+     * Prints the digits of each short number in reverse order.
+     * Example: 257 -> 752.
+     *
+     * @param s the input array
+     */
+    
+    public static void printReverse(short[] s)
+    {
+        for (int i = 0; i < s.length; i++)
+        {
+            StringBuilder reversed = new StringBuilder(String.valueOf(s[i]));
+
+            if (s[i] < 0)
+            {
+                System.out.println("-" + reversed.substring(1).reverse());
+            }
+            else
+            {
+                System.out.println(reversed.reverse());
+            }
+        }
+    }
+
+    /**
+     * Finds and prints the largest element of a long array.
+     *
+     * @param l the input array
+     */
+    
+    public static void printMax(long[] l)
+    {
+        if (l == null || l.length == 0)
+        {
+            System.out.println("Array is empty");
+            return;
+        }
+
+        long max = l[0];
+
+        for (int i = 1; i < l.length; i++)
+        {
+            if (l[i] > max)
+            {
+                max = l[i];
+            }
+        }
+
+        System.out.println(max);
+    }
+
+    /**
+     * Finds and prints the smallest element of a float array.
+     *
+     * @param f the input array
+     */
+    
+    public static void printMin(float[] f)
+    {
+        if (f == null || f.length == 0)
+        {
+            System.out.println("Array is empty");
+            return;
+        }
+
+        float min = f[0];
+
+        for (int i = 1; i < f.length; i++)
+        {
+            if (f[i] < min)
+            {
+                min = f[i];
+            }
+        }
+
+        System.out.println(min);
+    }
+
+    /**
+     * Copies all elements of one integer array into another.
+     *
+     * @param n the source array
+     * @param m the destination array
+     */
+    
+    public static void copyArray(int[] n, int[] m)
+    {
+        if (n.length != m.length)
+        {
+            System.out.println("Arrays must have the same length");
+            return;
+        }
+
+        for (int i = 0; i < n.length; i++)
+        {
+            m[i] = n[i];
+        }
+    }
+
+    /**
+     * Adds corresponding elements of two arrays
+     * and stores the results in a third array.
+     *
+     * @param array1 the first array
+     * @param array2 the second array
+     * @return a new array containing the sums
+     */
+    
+    public static int[] sumArrays(int[] array1, int[] array2)
+    {
+        if (array1.length != array2.length)
+        {
+            throw new IllegalArgumentException("Arrays must have the same length");
+        }
+
+        int[] array3 = new int[array1.length];
+
+        for (int i = 0; i < array1.length; i++)
+        {
+            array3[i] = array1[i] + array2[i];
+        }
+
+        return array3;
+    }
+
+    /**
+     * Counts how many times a given number occurs in an array.
+     *
+     * @param array the input array
+     * @param k the number to search for
+     * @return the number of occurrences
+     */
+    
+    public static int countOccurrences(int[] array, int k)
+    {
+        int count = 0;
+
+        for (int i = 0; i < array.length; i++)
+        {
+            if (array[i] == k)
+            {
+                count++;
+            }
+        }
+
+        return count;
+    }
+
+    /**
+     * Prints all unique combinations of three elements.
+     * The order of elements in a combination does not matter.
+     *
+     * @param array the input array
+     */
+    
+    public static void printTriples(int[] array)
+    {
+        for (int i = 0; i < array.length - 2; i++)
+        {
+            for (int j = i + 1; j < array.length - 1; j++)
+            {
+                for (int k = j + 1; k < array.length; k++)
+                {
+                    System.out.println(
+                            "{" + array[i] + ", " + array[j] + ", " + array[k] + "}"
+                    );
+                }
+            }
+        }
+    }
+
+    /**
+     * Sorts an integer array in descending order.
+     *
+     * @param array the input array
+     */
+    
+    public static void sortDescending(int[] array)
+    {
+        for (int i = 0; i < array.length - 1; i++)
+        {
+            for (int j = 0; j < array.length - 1 - i; j++)
+            {
+                if (array[j] < array[j + 1])
+                {
+                    int temp = array[j];
+                    array[j] = array[j + 1];
+                    array[j + 1] = temp;
+                }
+            }
+        }
+    }
+
+    /**
+     * Moves all even numbers to the beginning
+     * and all odd numbers to the end of the array.
+     *
+     * @param array the input array
+     */
+    
+    public static void moveOddsToEnd(int[] array)
+    {
+        int[] result = new int[array.length];
+        int index = 0;
+
+        for (int i = 0; i < array.length; i++)
+        {
+            if (array[i] % 2 == 0)
+            {
+                result[index++] = array[i];
+            }
+        }
+
+        for (int i = 0; i < array.length; i++)
+        {
+            if (array[i] % 2 != 0)
+            {
+                result[index++] = array[i];
+            }
+        }
+
+        for (int i = 0; i < array.length; i++)
+        {
+            array[i] = result[i];
+        }
+    }
+
+    /**
+     * Removes all zeros from an array of real numbers.
+     *
+     * @param array the input array
+     * @return a new array without zeros
+     */
+    
+    public static double[] removeZeros(double[] array)
+    {
+        int count = 0;
+
+        for (int i = 0; i < array.length; i++)
+        {
+            if (array[i] != 0)
+            {
+                count++;
+            }
+        }
+
+        double[] result = new double[count];
+        int index = 0;
+
+        for (int i = 0; i < array.length; i++)
+        {
+            if (array[i] != 0)
+            {
+                result[index++] = array[i];
+            }
+        }
+
+        return result;
+    }
+
+    /**
+     * Finds and prints the longest contiguous non-decreasing
+     * subsequence of an integer array.
+     *
+     * @param array the input array
+     */
+    
+    public static void printLongestIncreasing(int[] array)
+    {
+        if (array.length == 0)
+        {
+            return;
+        }
+
+        int maxStart = 0;
+        int maxLength = 1;
+
+        int currentStart = 0;
+        int currentLength = 1;
+
+        for (int i = 1; i < array.length; i++)
+        {
+            if (array[i] >= array[i - 1])
+            {
+                currentLength++;
+            }
+            else
+            {
+                if (currentLength > maxLength)
+                {
+                    maxLength = currentLength;
+                    maxStart = currentStart;
+                }
+
+                currentStart = i;
+                currentLength = 1;
+            }
+        }
+
+        if (currentLength > maxLength)
+        {
+            maxLength = currentLength;
+            maxStart = currentStart;
+        }
+
+        for (int i = maxStart; i < maxStart + maxLength; i++)
+        {
+            System.out.println(array[i]);
+        }
+    }
+
+    /**
+     * Converts a binary number represented by an array
+     * of zeros and ones into its decimal representation.
+     *
+     * @param array the binary digits
+     * @return the decimal value
+     */
+    
+    public static int binaryToDecimal(int[] array)
+    {
+        int decimal = 0;
+
+        for (int i = 0; i < array.length; i++)
+        {
+            if (array[i] != 0 && array[i] != 1)
+            {
+                throw new IllegalArgumentException("Array must contain only 0 and 1");
+            }
+
+            decimal = decimal * 2 + array[i];
+        }
+
+        return decimal;
+    }
+
+    /**
+     * Prints all elements above the main diagonal
+     * of a square matrix.
+     *
+     * @param matrix the input matrix
+     */
+    
+    public static void printAboveDiagonal(int[][] matrix)
+    {
+        for (int i = 0; i < matrix.length; i++)
+        {
+            for (int j = i + 1; j < matrix[i].length; j++)
+            {
+                System.out.println(matrix[i][j]);
+            }
+        }
+    }
+
+    /**
+     * Transposes a square matrix over its main diagonal.
+     *
+     * @param matrix the input square matrix
+     */
+    
+    public static void transposeMatrix(int[][] matrix)
+    {
+        for (int i = 0; i < matrix.length; i++)
+        {
+            for (int j = i + 1; j < matrix.length; j++)
+            {
+                int temp = matrix[i][j];
+                matrix[i][j] = matrix[j][i];
+                matrix[j][i] = temp;
+            }
+        }
+    }
+
+    /**
+     * Checks whether the sum of every row in a square matrix
+     * is an even number.
+     *
+     * @param matrix the input matrix
+     * @return true if every row has an even sum, otherwise false
+     */
+    
+    public static boolean areRowSumsEven(int[][] matrix)
+    {
+        for (int i = 0; i < matrix.length; i++)
+        {
+            long sum = 0;
+
+            for (int j = 0; j < matrix[i].length; j++)
+            {
+                sum += matrix[i][j];
+            }
+
+            if (sum % 2 != 0)
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+}
