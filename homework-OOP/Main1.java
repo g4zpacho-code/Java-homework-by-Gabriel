@@ -1,6 +1,6 @@
 package system_desing;
 
-public class Main3
+public class Main1
 {
     public static void main(String[] args)
     {
